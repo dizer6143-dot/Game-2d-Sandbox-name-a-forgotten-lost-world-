@@ -39,6 +39,15 @@ git clone https://github.com/dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost
 
 Выберите файл `project.godot` и запустите проект через редактор Godot.
 
+### Сборка для Linux
+
+```bash
+mkdir -p build/Linux
+godot --headless --export-release "Linux" "build/Linux/A Forgotten Lost World"
+chmod +x "build/Linux/A Forgotten Lost World"
+./"build/Linux/A Forgotten Lost World"
+```
+
 ## Разработка
 
 A Forgotten Lost World — независимый игровой проект, который продолжает разрабатываться.
