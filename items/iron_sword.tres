@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dlsdhr2xec7r5"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_8wvm4"]
+[ext_resource type="Resource" uid="uid://7qs2c1lf5m85" path="res://items/stick.tres" id="2_17ntn"]
+[ext_resource type="Resource" uid="uid://cnbkdnp2yopgv" path="res://items/iron.tres" id="3_aw3xq"]
+[ext_resource type="Texture2D" uid="uid://mkas0vdqdvqv" path="res://assest/items/IronSword.png" id="4_lalrp"]
+
+[resource]
+script = ExtResource("1_8wvm4")
+ItemName = "iron sword"
+texture = ExtResource("4_lalrp")
+type = "Tools"
+recipe = Array[ExtResource("1_8wvm4")]([ExtResource("2_17ntn"), ExtResource("3_aw3xq")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

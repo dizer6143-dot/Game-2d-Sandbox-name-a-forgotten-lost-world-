@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://7qs2c1lf5m85"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_7mv65"]
+[ext_resource type="Resource" uid="uid://br1dly0fdh16e" path="res://items/Wood.tres" id="2_7yhqi"]
+[ext_resource type="Texture2D" uid="uid://b8davi0dvbb5i" path="res://assest/items/images.png" id="3_ju0ea"]
+
+[resource]
+script = ExtResource("1_7mv65")
+ItemName = "Stick"
+texture = ExtResource("3_ju0ea")
+recipe = Array[ExtResource("1_7mv65")]([ExtResource("2_7yhqi")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

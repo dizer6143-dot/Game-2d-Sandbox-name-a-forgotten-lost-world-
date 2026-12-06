@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://cklh4aif4l8ts"]
+
+[ext_resource type="PackedScene" uid="uid://bolodsplnqnqu" path="res://addons/virtual_joystick_cf/virtual_joystick_cf.tscn" id="1_27bld"]
+[ext_resource type="Script" uid="uid://bg0kfwd3b46ax" path="res://scripts/hud_ui.gd" id="1_dh3a3"]
+[ext_resource type="Texture2D" uid="uid://dw2ip5b7ei6en" path="res://ui/heart.tres" id="2_rgq8x"]
+[ext_resource type="PackedScene" uid="uid://qhgvrcx261m" path="res://scenes/slot.tscn" id="4_47rti"]
+[ext_resource type="Texture2D" uid="uid://dc1l0pvhttj4b" path="res://ui/99hto5h5ctq21.png" id="5_kkiei"]
+[ext_resource type="Script" uid="uid://bjkm7yy2inax7" path="res://scripts/classes/inventory.gd" id="6_47rti"]
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="7_cq5av"]
+[ext_resource type="Resource" uid="uid://c7k32wxkfagcd" path="res://items/stick1.tres" id="8_n3kp7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i75m2"]
+atlas = ExtResource("2_rgq8x")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33076"]
+atlas = ExtResource("2_rgq8x")
+
+[node name="hud_ui" type="CanvasLayer" unique_id=2062942982]
+script = ExtResource("1_dh3a3")
+
+[node name="VirtualJoystickCF" parent="." unique_id=912784726 instance=ExtResource("1_27bld")]
+visible = false
+offset_left = 156.0
+offset_top = 481.0
+offset_right = 156.0
+offset_bottom = 481.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=619385579]
+custom_minimum_size = Vector2(0, 16)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 336.0
+offset_top = 8.0
+offset_right = 412.0
+offset_bottom = 24.0
+grow_horizontal = 2
+scale = Vector2(3, 3)
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1241625548]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = SubResource("AtlasTexture_i75m2")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=812778157]
+layout_mode = 2
+texture = SubResource("AtlasTexture_33076")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=677244965]
+layout_mode = 2
+texture = SubResource("AtlasTexture_33076")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=2133928471]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_rgq8x")
+
+[node name="hotbar" type="GridContainer" parent="." unique_id=1948794081]
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 85.0
+scale = Vector2(3, 3)
+columns = 2
+
+[node name="slot" parent="hotbar" unique_id=1721434016 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot2" parent="hotbar" unique_id=612132820 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot3" parent="hotbar" unique_id=1314113329 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot4" parent="hotbar" unique_id=533854614 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot5" parent="hotbar" unique_id=1283054072 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot6" parent="hotbar" unique_id=664950296 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot7" parent="hotbar" unique_id=1186472427 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot8" parent="hotbar" unique_id=1084621683 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="inventory" type="GridContainer" parent="." unique_id=458756297]
+visible = false
+offset_left = 133.0
+offset_top = 7.0000157
+offset_right = 169.0
+offset_bottom = 83.000015
+scale = Vector2(3, 3)
+columns = 3
+
+[node name="slot" parent="inventory" unique_id=741942496 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot2" parent="inventory" unique_id=2034463246 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot3" parent="inventory" unique_id=1061465617 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot4" parent="inventory" unique_id=250500283 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot5" parent="inventory" unique_id=1180626717 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot6" parent="inventory" unique_id=1023235257 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot7" parent="inventory" unique_id=1324591716 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot8" parent="inventory" unique_id=1466479352 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot9" parent="inventory" unique_id=667565133 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot10" parent="inventory" unique_id=392735430 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot11" parent="inventory" unique_id=292065118 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="slot12" parent="inventory" unique_id=1925642595 instance=ExtResource("4_47rti")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="InventoryButton" type="TouchScreenButton" parent="." unique_id=2050993596]
+position = Vector2(0, 248)
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("5_kkiei")
+action = "invertory_input"
+
+[node name="Node" type="Node" parent="." unique_id=807407473]
+script = ExtResource("6_47rti")
+Items = Array[ExtResource("7_cq5av")]([ExtResource("8_n3kp7")])

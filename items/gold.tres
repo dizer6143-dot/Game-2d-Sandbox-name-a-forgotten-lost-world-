@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ccrxqnce78fau"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_3onu5"]
+[ext_resource type="Texture2D" uid="uid://dygi1gyn1skva" path="res://assest/items/gold.png" id="2_pat8s"]
+
+[resource]
+script = ExtResource("1_3onu5")
+ItemName = "Gold"
+texture = ExtResource("2_pat8s")
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"
