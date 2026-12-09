@@ -44,9 +44,9 @@ You don't need to install the game engine to play! Standalone builds for **Windo
    chmod +x start_linux.sh
    ./start_linux.sh
    ```
-   The launcher starts the bundled game and can offer to install missing graphics/audio runtime libraries.
+   The launcher starts the bundled game. It checks GitHub Releases for updates and asks before downloading; it also asks before installing missing system libraries.
 
-The new transparent **Logo.png** is used in the main menu and as the game icon. Windows builds also include **Logo.ico** for the executable and shortcuts.
+The new transparent logo is embedded in the game and used as its icon. In fullscreen, the canvas-items layout adapts to the display resolution. Windows may offer the official Visual C++ Runtime installer if `vcruntime140.dll` is missing.
 
 ### Controls
 - **A / D** or **Left / Right arrows** - Move
