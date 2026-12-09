@@ -1,21 +1,19 @@
 extends Control
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if not G.player_name == null:
-		$LineEdit.text = G.player_name
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	$LineEdit.text = G.player_name
+	$LineEdit.grab_focus()
+	$LineEdit.select_all()
 
 
 func _on_play_pressed() -> void:
+	G.player_name = $LineEdit.text.strip_edges()
+	if G.player_name.is_empty():
+		G.player_name = "Player"
+		$LineEdit.text = G.player_name
 	G.save_game()
-	if not G.player_name == null and not G.player_name == '':
-		get_tree().change_scene_to_file("res://worldd.tscn")
+	get_tree().change_scene_to_file("res://worldd.tscn")
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()

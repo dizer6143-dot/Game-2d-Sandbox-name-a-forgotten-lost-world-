@@ -24,7 +24,7 @@ offset_top = 143.0
 offset_right = 846.0
 offset_bottom = 230.0
 theme_override_font_sizes/font_size = 50
-text = "A Forgoten Lost World"
+text = "A Forgotten Lost World"
 
 [node name="Play" type="Button" parent="." unique_id=1748442440]
 layout_mode = 0

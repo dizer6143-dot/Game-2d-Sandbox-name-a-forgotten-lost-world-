@@ -47,6 +47,11 @@ You don't need to install the game engine to play! Standalone builds for **Windo
    ./A_Forgotten_Lost_World.x86_64
    ```
 
+### Controls
+- **A / D** or **Left / Right arrows** - Move
+- **W / Space / Up arrow** - Jump
+- **E** - Open or close inventory
+
 ---
 
 ## 🛠️ Running from Source
