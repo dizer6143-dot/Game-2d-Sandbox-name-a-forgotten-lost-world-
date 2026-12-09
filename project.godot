@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="a forgotten lost world version 0.3 (Copy)"
+config/name="A Forgotten Lost World"
 run/main_scene="uid://bhc4n7iwxlqko"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Logo.png"
 
 [autoload]
 

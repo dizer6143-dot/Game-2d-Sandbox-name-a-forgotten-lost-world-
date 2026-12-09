@@ -34,18 +34,19 @@
 You don't need to install the game engine to play! Standalone builds for **Windows** and **Linux** are available on the [**Releases**](https://github.com/dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost-world-/releases) page.
 
 ### 🪟 Windows (x64)
-1. Download `A_Forgotten_Lost_World_v0.4_Windows.zip` (or the standalone `.exe` alongside its `.dll` library).
-2. Extract the archive into a folder.
-3. Run **`A_Forgotten_Lost_World.exe`**.
+1. Download and extract `A_Forgotten_Lost_World_v0.5_Windows.zip`.
+2. Double-click **`start_windows.bat`** for the quick launch, or run `A_Forgotten_Lost_World.exe`.
 
 ### 🐧 Linux (x64)
-1. Download `A_Forgotten_Lost_World_v0.4_Linux.zip` (or the standalone `A_Forgotten_Lost_World.x86_64` binary).
-2. Extract the archive (if downloaded as `.zip`).
-3. Grant execution permissions and launch the game:
+1. Download and extract `A_Forgotten_Lost_World_v0.5_Linux.zip`.
+2. Open a terminal in the extracted folder and launch:
    ```bash
-   chmod +x A_Forgotten_Lost_World.x86_64
-   ./A_Forgotten_Lost_World.x86_64
+   chmod +x start_linux.sh
+   ./start_linux.sh
    ```
+   The launcher starts the bundled game and can offer to install missing graphics/audio runtime libraries.
+
+The new transparent **Logo.png** is used in the main menu and as the game icon. Windows builds also include **Logo.ico** for the executable and shortcuts.
 
 ### Controls
 - **A / D** or **Left / Right arrows** - Move
@@ -69,6 +70,14 @@ You don't need to install the game engine to play! Standalone builds for **Windo
    ```bash
    godot --path .
    ```
+
+For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
+
+### v0.5 Highlights
+- Smoother movement, acceleration, friction, buffered jumps, and coyote-time jumping.
+- Added WASD, arrow-key, and Space/W/Up controls.
+- Fixed player-name saving and the menu-to-world transition.
+- Added the game logo to the main menu and platform icons.
 
 ---
 
