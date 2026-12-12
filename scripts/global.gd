@@ -2,6 +2,7 @@ extends Node
 
 var player_name := "Player"
 var data := ConfigFile.new()
+var enemyDamageAmount: int = 4
 
 
 func _ready() -> void:

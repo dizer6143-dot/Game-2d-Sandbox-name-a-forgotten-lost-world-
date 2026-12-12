@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b1ks1us48l0gw"]
+
+[ext_resource type="Script" uid="uid://doyc1kvw31uyv" path="res://scripts/item.gd" id="1_4gq7n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntbkr"]
+size = Vector2(16, 16)
+
+[node name="Item" type="RigidBody2D" unique_id=1860175764]
+collision_layer = 4
+script = ExtResource("1_4gq7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131289016]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_ntbkr")
+
+[node name="TextureRect" type="Sprite2D" parent="." unique_id=636515654]
+position = Vector2(8, 8)

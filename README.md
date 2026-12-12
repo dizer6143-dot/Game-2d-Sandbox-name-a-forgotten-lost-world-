@@ -3,7 +3,7 @@
 
 # 🌍 A Forgotten Lost World
 
-**A 2D survival sandbox game featuring exploration, resource gathering, mining, and boss encounters.**
+**A 2D survival sandbox game featuring exploration, resource gathering, mining, enemies, and equipment.**
 
 [🇷🇺 Русская версия](README.ru.md) | [🇬🇧 English](README.md)
 
@@ -25,7 +25,7 @@
 - ❤️ **Survival Mechanics** — Manage your health and prepare for hazards.
 - 🗺️ **World Exploration** — Discover diverse biomes and hidden areas.
 - ⛏️ **Mining & Resource Gathering** — Collect wood, stone, copper, iron, and gold.
-- ⚔️ **Combat & Boss Encounters** — Craft weapons and challenge powerful bosses.
+- ⚔️ **Combat & Equipment** — Use weapons and armor while surviving enemy encounters.
 
 ---
 
@@ -34,11 +34,11 @@
 You don't need to install the game engine to play! Standalone builds for **Windows** and **Linux** are available on the [**Releases**](https://github.com/dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost-world-/releases) page.
 
 ### 🪟 Windows (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.5_Windows.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.6_Windows.zip`.
 2. Double-click **`start_windows.bat`** for the quick launch, or run `A_Forgotten_Lost_World.exe`.
 
 ### 🐧 Linux (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.5_Linux.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.6_Linux.zip`.
 2. Open a terminal in the extracted folder and launch:
    ```bash
    chmod +x start_linux.sh
@@ -49,9 +49,12 @@ You don't need to install the game engine to play! Standalone builds for **Windo
 The new transparent logo is embedded in the game and used as its icon. In fullscreen, the canvas-items layout adapts to the display resolution. Windows may offer the official Visual C++ Runtime installer if `vcruntime140.dll` is missing.
 
 ### Controls
-- **A / D** or **Left / Right arrows** - Move
-- **W / Space / Up arrow** - Jump
+- **A / D** or **Left / Right arrows** - Move left and right
+- **W / Up arrow** - Move up and jump
+- **S / Down arrow** - Move down and fast-fall
+- **Space** - Jump
 - **E** - Open or close inventory
+- **Left mouse button** - Attack
 
 ---
 
@@ -73,11 +76,11 @@ The new transparent logo is embedded in the game and used as its icon. In fullsc
 
 For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
 
-### v0.5 Highlights
-- Smoother movement, acceleration, friction, buffered jumps, and coyote-time jumping.
-- Added WASD, arrow-key, and Space/W/Up controls.
-- Fixed player-name saving and the menu-to-world transition.
-- Added the game logo to the main menu and platform icons.
+### v0.6 Highlights
+- WASD and arrow-key movement with normalized diagonal motion.
+- Added player health, enemy damage, a death state, and a fullscreen death screen.
+- Added Restart and Main Menu actions after death.
+- Added enemy, item, armor, and world-generation features from the master branch.
 
 ---
 

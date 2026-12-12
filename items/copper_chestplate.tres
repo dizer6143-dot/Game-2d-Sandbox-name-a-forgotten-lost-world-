@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://okv11qohfqdu"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_ggxuf"]
+[ext_resource type="Resource" uid="uid://dywkmpeq8rmsb" path="res://items/copper.tres" id="2_pm03x"]
+[ext_resource type="Texture2D" uid="uid://dj4wx8v88a8aa" path="res://assest/items/chest_cupper.png" id="3_lj6kf"]
+
+[resource]
+script = ExtResource("1_ggxuf")
+ItemName = "Copper_chestplate"
+texture = ExtResource("3_lj6kf")
+type = "Chestplate"
+recipe = Array[ExtResource("1_ggxuf")]([ExtResource("2_pm03x")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

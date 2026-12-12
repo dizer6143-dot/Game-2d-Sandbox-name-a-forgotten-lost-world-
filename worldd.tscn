@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://pc16j5f7xtbg" path="res://assest/tilesets/GrassDirt.png" id="1_jxfww"]
 [ext_resource type="Texture2D" uid="uid://cunmvgw8g0xoc" path="res://assest/tilesets/Tileset_pack/GrassDirt.png" id="2_d14h2"]
 [ext_resource type="PackedScene" uid="uid://bcatgmb1t3ugd" path="res://scenes/character_body_2d.tscn" id="3_d14h2"]
+[ext_resource type="PackedScene" uid="uid://b5l7hopefeajg" path="res://scenes/enemy.tscn" id="4_enemy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4wyf3"]
 
@@ -181,3 +182,6 @@ use_kinematic_bodies = true
 
 [node name="CharacterBody2D" parent="." unique_id=72494808 instance=ExtResource("3_d14h2")]
 position = Vector2(150, 363)
+
+[node name="Enemy" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(420, 363)

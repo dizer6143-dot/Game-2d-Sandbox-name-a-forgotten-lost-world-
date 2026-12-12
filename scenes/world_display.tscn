@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://chjeswpf48r0r"]
+
+[ext_resource type="Script" uid="uid://b4r6ukagnp3jv" path="res://scripts/world_display.gd" id="1_mc77m"]
+
+[node name="WorldDisplay" type="Button" unique_id=68428825]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "World"
+script = ExtResource("1_mc77m")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
