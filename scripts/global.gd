@@ -9,6 +9,7 @@ var resolution_width: int = 1920
 var resolution_height: int = 1080
 var window_mode: int = 0
 var ui_scale: float = 1.0
+signal language_changed
 
 const TRANSLATIONS := {
 	"en": {
@@ -18,7 +19,8 @@ const TRANSLATIONS := {
 		"settings": "Settings", "world": "World"
 		, "next": "Next", "skip": "Skip", "repeat_tutorial": "Repeat tutorial",
 		"apply": "Apply", "close": "Close", "resolution": "Resolution",
-		"window_mode": "Window mode", "ui_scale": "Interface scale"
+		"window_mode": "Window mode", "ui_scale": "Interface scale",
+		"ascii_quote": "Hello, beautiful 🌸"
 	},
 	"ru": {
 		"play": "Играть", "exit": "Выход", "name": "Имя",
@@ -27,7 +29,8 @@ const TRANSLATIONS := {
 		"settings": "Настройки", "world": "Мир"
 		, "next": "Далее", "skip": "Пропустить", "repeat_tutorial": "Повторить обучение",
 		"apply": "Применить", "close": "Закрыть", "resolution": "Разрешение",
-		"window_mode": "Режим окна", "ui_scale": "Масштаб интерфейса"
+		"window_mode": "Режим окна", "ui_scale": "Масштаб интерфейса",
+		"ascii_quote": "Привет, красота 🌸"
 	},
 	"fr": {
 		"play": "Jouer", "exit": "Quitter", "name": "Nom",
@@ -36,7 +39,8 @@ const TRANSLATIONS := {
 		"settings": "Paramètres", "world": "Monde"
 		, "next": "Suivant", "skip": "Passer", "repeat_tutorial": "Revoir le tutoriel",
 		"apply": "Appliquer", "close": "Fermer", "resolution": "Résolution",
-		"window_mode": "Mode fenêtre", "ui_scale": "Échelle de l'interface"
+		"window_mode": "Mode fenêtre", "ui_scale": "Échelle de l'interface",
+		"ascii_quote": "Bonjour, belle 🌸"
 	}
 }
 
@@ -73,6 +77,7 @@ func set_language(code: String) -> void:
 	language = code
 	data.set_value("GAME", "language", language)
 	data.save("user://data.cfg")
+	language_changed.emit()
 
 func load_settings() -> void:
 	var result := data.load("user://data.cfg")

@@ -94,6 +94,8 @@ For a quick source-project launch, use `start_windows.bat` on Windows or `./star
 - Added forest/cave enemy variants, treasure chests, and underground landmarks.
 - Added block mining and placement controls.
 - Added English, Russian, and French interface selection.
+- Reworked the main menu and death screen with centered containers and ultrawide-safe layouts.
+- Added localized ASCII character speech for English, Russian, and French.
 
 ---
 

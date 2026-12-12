@@ -4,29 +4,30 @@ var tutorial_step := 0
 
 
 func _ready() -> void:
-	$LineEdit.text = G.player_name
-	$LineEdit.grab_focus()
-	$LineEdit.select_all()
+	$Center/Menu/LineEdit.text = G.player_name
+	$Center/Menu/LineEdit.grab_focus()
+	$Center/Menu/LineEdit.select_all()
 	apply_language()
 	_setup_settings()
+	G.language_changed.connect(apply_language)
 	if not G.tutorial_completed:
 		_show_tutorial()
 
 func apply_language() -> void:
-	$Play.text = G.tr_key("play")
-	$Exit.text = G.tr_key("exit")
-	$LineEdit.placeholder_text = G.tr_key("name")
-	if has_node("LanguageLabel"):
-		$LanguageLabel.text = G.tr_key("language")
-	if has_node("Language"):
+	$Center/Menu/Play.text = G.tr_key("play")
+	$Center/Menu/Exit.text = G.tr_key("exit")
+	$Center/Menu/LineEdit.placeholder_text = G.tr_key("name")
+	if has_node("BottomPanel/Bottom/LanguageLabel"):
+		$"BottomPanel/Bottom/LanguageLabel".text = G.tr_key("language")
+	if has_node("BottomPanel/Bottom/Language"):
 		var language_indexes: Dictionary = {"en": 0, "ru": 1, "fr": 2}
 		var index: int = int(language_indexes.get(G.language, 0))
-		$Language.selected = index
+		$"BottomPanel/Bottom/Language".selected = index
 	_apply_dynamic_labels()
 
 func _apply_dynamic_labels() -> void:
 	if has_node("SettingsButton"):
-		$SettingsButton.text = G.tr_key("settings")
+		$BottomPanel/Bottom/SettingsButton.text = G.tr_key("settings")
 	if has_node("Settings/VBox/Title"):
 		$"Settings/VBox/Title".text = G.tr_key("settings")
 	if has_node("Settings/VBox/ResolutionLabel"):
@@ -139,10 +140,10 @@ func _on_language_item_selected(index: int) -> void:
 
 
 func _on_play_pressed() -> void:
-	G.player_name = $LineEdit.text.strip_edges()
+	G.player_name = $Center/Menu/LineEdit.text.strip_edges()
 	if G.player_name.is_empty():
 		G.player_name = "Player"
-		$LineEdit.text = G.player_name
+		$Center/Menu/LineEdit.text = G.player_name
 	G.save_game()
 	get_tree().change_scene_to_file("res://worldd.tscn")
 
