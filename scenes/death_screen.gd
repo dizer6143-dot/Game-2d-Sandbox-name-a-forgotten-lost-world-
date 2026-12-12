@@ -37,8 +37,20 @@ func apply_language() -> void:
 	restart_button.text = G.tr_key("restart")
 	menu_button.text = G.tr_key("main_menu")
 	var localized_art := original_art
-	localized_art = localized_art.replace("Hello, beautiful 🌸", G.tr_key("ascii_quote"))
+	var original_quote := "Hello, beautiful 🌸"
+	var localized_quote := str(G.tr_key("ascii_quote"))
+	var quote_width := original_quote.length()
+	if localized_quote.length() < quote_width:
+		while localized_quote.length() < quote_width:
+			localized_quote += " "
+	elif localized_quote.length() > quote_width:
+		localized_quote = localized_quote.substr(0, quote_width)
+	localized_art = localized_art.replace(original_quote, localized_quote)
 	art.text = localized_art
+	art.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	art.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	art.autowrap_mode = TextServer.AUTOWRAP_OFF
+	art.clip_text = false
 
 func _on_viewport_size_changed() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size

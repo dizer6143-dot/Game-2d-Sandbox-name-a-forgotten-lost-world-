@@ -24,6 +24,7 @@ A Forgotten Lost World est un jeu sandbox 2D indépendant développé avec Godot
 - Interface disponible en anglais, russe et français.
 - Menu principal et écran de mort adaptés aux écrans larges avec des conteneurs centrés.
 - La réplique dans l'art ASCII change automatiquement en anglais, russe ou français.
+- La réplique conserve la largeur de la ligne originale sans modifier la géométrie ASCII décorative.
 - Carte, relief, surface et position de départ exactement restaurés depuis v0.6.
 - Tutoriel au premier lancement avec option Passer et possibilité de le relancer dans les paramètres.
 - Résolutions 1920×1080 et 2560×1440, modes fenêtre et échelle de l'interface.

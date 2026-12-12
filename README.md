@@ -96,6 +96,7 @@ For a quick source-project launch, use `start_windows.bat` on Windows or `./star
 - Added English, Russian, and French interface selection.
 - Reworked the main menu and death screen with centered containers and ultrawide-safe layouts.
 - Added localized ASCII character speech for English, Russian, and French.
+- ASCII speech uses the original line width and does not alter the decorative ASCII geometry.
 
 ---
 
