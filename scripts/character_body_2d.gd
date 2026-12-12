@@ -8,6 +8,7 @@ const AIR_ACCELERATION = 450.0
 const FRICTION = 1200.0
 const COYOTE_TIME = 0.12
 const JUMP_BUFFER_TIME = 0.12
+const DEFAULT_FALL_DEATH_Y := 650.0
 
 @onready var sprite = $AnimatedSprite2D
 var facing: int = 1
@@ -22,6 +23,7 @@ var enemy: Node = null
 var death_screen: CanvasLayer = null
 var coyote_timer := 0.0
 var jump_buffer_timer := 0.0
+@export var fall_death_y := DEFAULT_FALL_DEATH_Y
 
 func _ready() -> void:
 	$display_name.text = G.player_name.strip_edges() if not G.player_name.strip_edges().is_empty() else "Player"
@@ -35,6 +37,12 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
 		move_and_slide()
+		return
+
+	if global_position.y > fall_death_y:
+		health = 0
+		hp = 0
+		die()
 		return
 
 	if not is_on_floor():
@@ -116,15 +124,14 @@ func die() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
 	set_physics_process(false)
-	sprite.play("idle_right" if facing > 0 else "idle_left")
-	var fall_tween := create_tween()
-	fall_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	fall_tween.tween_property(sprite, "rotation", PI * 0.42 if facing > 0 else -PI * 0.42, 0.45)
+	sprite.flip_h = facing < 0
+	sprite.play("death")
 	var world_modulate := get_tree().current_scene
 	if world_modulate:
 		var tween := create_tween()
 		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		tween.tween_property(world_modulate, "modulate", Color(0.25, 0.25, 0.25, 1.0), 0.8)
+	await sprite.animation_finished
 	death_screen.show_death_screen()
 
 func _on_restart_requested() -> void:

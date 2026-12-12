@@ -55,6 +55,9 @@ The new transparent logo is embedded in the game and used as its icon. In fullsc
 - **Space** - Jump
 - **E** - Open or close inventory
 - **Left mouse button** - Attack
+- Falling below the lower world boundary causes death.
+
+When health reaches zero or the character falls beyond the world boundary, the character plays a one-time death animation before the `YOU DIED` screen appears. The world can then be restarted or the main menu can be opened.
 
 ---
 
