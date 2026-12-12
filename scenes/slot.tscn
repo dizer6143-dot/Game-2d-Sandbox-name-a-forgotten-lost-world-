@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://qhgvrcx261m"]
+
+[ext_resource type="Script" uid="uid://dyhj2t4njc35" path="res://scripts/slot.gd" id="1_4v6ba"]
+
+[node name="slot" type="Panel" unique_id=1721434016]
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_4v6ba")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=167042212]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Label" type="Label" parent="." unique_id=197831396]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 11.0
+offset_bottom = 22.0
+scale = Vector2(0.3, 0.3)
+text = "1"

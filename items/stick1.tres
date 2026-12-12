@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c7k32wxkfagcd"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_xex7k"]
+[ext_resource type="Texture2D" uid="uid://bjql4t5j7gm6o" path="res://assest/items/images.png" id="2_d1ee8"]
+
+[resource]
+script = ExtResource("1_xex7k")
+ItemName = "stick"
+texture = ExtResource("2_d1ee8")
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

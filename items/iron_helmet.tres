@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cn7pmxu280yk7"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_vdpcj"]
+[ext_resource type="Resource" uid="uid://cnbkdnp2yopgv" path="res://items/iron.tres" id="2_u56j5"]
+[ext_resource type="Texture2D" uid="uid://bbbhhbqlud80b" path="res://assest/items/Iron_Helmet.png" id="3_5qaxa"]
+
+[resource]
+script = ExtResource("1_vdpcj")
+ItemName = "Iron helmet"
+texture = ExtResource("3_5qaxa")
+type = "Helmet"
+recipe = Array[ExtResource("1_vdpcj")]([ExtResource("2_u56j5")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

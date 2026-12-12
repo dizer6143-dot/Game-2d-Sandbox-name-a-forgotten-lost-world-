@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dywkmpeq8rmsb"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_js6ap"]
+[ext_resource type="Texture2D" uid="uid://cyevbpiepc5fb" path="res://assest/items/copper.png" id="2_5dfrc"]
+
+[resource]
+script = ExtResource("1_js6ap")
+ItemName = "copper"
+texture = ExtResource("2_5dfrc")
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

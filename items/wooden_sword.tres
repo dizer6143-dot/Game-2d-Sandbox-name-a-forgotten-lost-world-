@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://decepnjjnjlwo"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_4npia"]
+[ext_resource type="Resource" uid="uid://7qs2c1lf5m85" path="res://items/stick.tres" id="2_dd6rr"]
+[ext_resource type="Texture2D" uid="uid://b0wm6fdlmsunf" path="res://assest/items/WoodSword.png" id="4_rhlfg"]
+
+[resource]
+script = ExtResource("1_4npia")
+ItemName = "Wooden sword"
+texture = ExtResource("4_rhlfg")
+type = "Tools"
+recipe = Array[ExtResource("1_4npia")]([ExtResource("2_dd6rr")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

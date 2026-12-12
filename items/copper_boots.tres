@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dtitvhp4xo8b1"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_u73hy"]
+[ext_resource type="Resource" uid="uid://dywkmpeq8rmsb" path="res://items/copper.tres" id="2_8ihkq"]
+[ext_resource type="Texture2D" uid="uid://dm3i4mhei6e2" path="res://assest/items/cupper_boots.png" id="3_j2rnu"]
+
+[resource]
+script = ExtResource("1_u73hy")
+ItemName = "Copper boots"
+texture = ExtResource("3_j2rnu")
+type = "Boots"
+recipe = Array[ExtResource("1_u73hy")]([ExtResource("2_8ihkq")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

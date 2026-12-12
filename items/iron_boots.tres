@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bl2ownkje85df"]
+
+[ext_resource type="Script" uid="uid://dw7ekbc0igp4t" path="res://scripts/classes/item.gd" id="1_yami3"]
+[ext_resource type="Resource" uid="uid://cnbkdnp2yopgv" path="res://items/iron.tres" id="2_wphjw"]
+[ext_resource type="Texture2D" uid="uid://dml2ff8lb2rmj" path="res://assest/items/iron_boots.png" id="3_oytno"]
+
+[resource]
+script = ExtResource("1_yami3")
+ItemName = "Iron boots"
+texture = ExtResource("3_oytno")
+type = "Boots"
+recipe = Array[ExtResource("1_yami3")]([ExtResource("2_wphjw")])
+metadata/_custom_type_script = "uid://dw7ekbc0igp4t"

@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bhc4n7iwxlqko"]
+
+[ext_resource type="Script" uid="uid://chm480j2mfdbg" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://cy3j7wfr0inr0" path="res://videoframe_1167.png" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://ccxixre3bq74y" path="res://Logo.png" id="3_sugp2"]
+
+[node name="Main_menu" type="Control" unique_id=1640261260]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0wfyh")
+
+[node name="main" type="Control" parent="." unique_id=1097384583]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Videoframe1167" type="Sprite2D" parent="main" unique_id=1695983211]
+position = Vector2(577.00006, 330.5)
+scale = Vector2(1.8843751, 1.8175001)
+texture = ExtResource("2_sugp2")
+
+[node name="Play" type="Button" parent="main" unique_id=1748442440]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 259.0
+offset_right = 684.0
+offset_bottom = 323.0
+theme_override_font_sizes/font_size = 30
+text = "Play"
+
+[node name="Exit" type="Button" parent="main" unique_id=1592971313]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 353.0
+offset_right = 683.0
+offset_bottom = 417.0
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[node name="LineEdit" type="LineEdit" parent="main" unique_id=1927346186]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 40.0
+offset_right = 712.0
+offset_bottom = 80.0
+placeholder_text = "Name"
+
+[node name="Sprite2D" type="Sprite2D" parent="main" unique_id=253865851]
+position = Vector2(568.00006, 160.00002)
+scale = Vector2(0.21093747, 0.18359376)
+texture = ExtResource("3_sugp2")
+
+[node name="Worlds" type="Panel" parent="." unique_id=1420044475]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 48.0
+offset_right = -56.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Worlds" unique_id=258297483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Worlds/ScrollContainer" unique_id=565878274]
+layout_mode = 2
+
+[node name="CreateWorldBtn" type="Button" parent="Worlds" unique_id=2102514190]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -132.0
+offset_top = 24.0
+offset_right = 140.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "Create World"
+
+[node name="back_to_main" type="Button" parent="Worlds" unique_id=1546223731]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 64.0
+text = "Back"
+
+[node name="CreateWorld" type="Panel" parent="." unique_id=1613659319]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="worldName" type="LineEdit" parent="CreateWorld" unique_id=961454845]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 200.0
+offset_right = 816.0
+offset_bottom = 247.0
+placeholder_text = "Name World"
+
+[node name="worldSeed" type="LineEdit" parent="CreateWorld" unique_id=636039886]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 288.0
+offset_right = 816.0
+offset_bottom = 335.0
+placeholder_text = "Seed World"
+
+[node name="CreateWorldButton" type="Button" parent="CreateWorld" unique_id=1378252499]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 384.0
+offset_right = 720.0
+offset_bottom = 432.0
+theme_override_font_sizes/font_size = 32
+text = "Create"
+
+[node name="back_to_worlds" type="Button" parent="CreateWorld" unique_id=1568646063]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 152.0
+offset_bottom = 64.0
+text = "Back"
+
+[connection signal="pressed" from="main/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="main/Exit" to="." method="_on_exit_pressed"]
+[connection signal="text_changed" from="main/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="Worlds/CreateWorldBtn" to="." method="_on_create_world_btn_pressed"]
+[connection signal="pressed" from="Worlds/back_to_main" to="." method="_on_back_to_main_pressed"]
+[connection signal="pressed" from="CreateWorld/CreateWorldButton" to="." method="_on_create_world_button_pressed"]
+[connection signal="pressed" from="CreateWorld/back_to_worlds" to="." method="_on_back_to_worlds_pressed"]
