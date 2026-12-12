@@ -3,7 +3,7 @@ extends CanvasLayer
 signal restart_requested
 signal main_menu_requested
 
-@onready var art: RichTextLabel = $Center/Panel/Art
+@onready var art: Label = $Center/Panel/Art
 @onready var title: Label = $Center/Title
 @onready var restart_button: Button = $Center/Buttons/Restart
 @onready var menu_button: Button = $Center/Buttons/MainMenu
@@ -24,6 +24,8 @@ func _ready() -> void:
 	title.text = G.tr_key("you_died")
 	restart_button.text = G.tr_key("restart")
 	menu_button.text = G.tr_key("main_menu")
+	restart_button.visible = true
+	menu_button.visible = true
 
 	restart_button.pressed.connect(_on_restart_pressed)
 	menu_button.pressed.connect(_on_main_menu_pressed)

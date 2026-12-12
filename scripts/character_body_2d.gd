@@ -28,7 +28,12 @@ var jump_buffer_timer := 0.0
 func _ready() -> void:
 	$display_name.text = G.player_name.strip_edges() if not G.player_name.strip_edges().is_empty() else "Player"
 	death_screen = preload("res://scenes/death_screen.tscn").instantiate()
-	get_tree().current_scene.add_child(death_screen)
+	call_deferred("_attach_death_screen")
+
+func _attach_death_screen() -> void:
+	var current_scene := get_tree().current_scene
+	if current_scene:
+		current_scene.add_child(death_screen)
 	death_screen.restart_requested.connect(_on_restart_requested)
 	death_screen.main_menu_requested.connect(_on_main_menu_requested)
 
