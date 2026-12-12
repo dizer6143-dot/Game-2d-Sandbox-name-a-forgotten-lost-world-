@@ -26,6 +26,9 @@
 - 🗺️ **World Exploration** — Discover diverse biomes and hidden areas.
 - ⛏️ **Mining & Resource Gathering** — Collect wood, stone, copper, iron, and gold.
 - ⚔️ **Combat & Equipment** — Use weapons and armor while surviving enemy encounters.
+- 🌲 **Expanded Sandbox World** — Explore forest and cave areas, gather resources, open treasure chests, and place or remove blocks.
+- 🌐 **Three Interface Languages** — Switch between English, Russian, and French from the main menu.
+- ☠️ **Complete Death Flow** — A one-shot death animation, falling-out-of-world detection, and a localized death screen.
 
 ---
 
@@ -34,11 +37,11 @@
 You don't need to install the game engine to play! Standalone builds for **Windows** and **Linux** are available on the [**Releases**](https://github.com/dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost-world-/releases) page.
 
 ### 🪟 Windows (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.6_Windows.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.7_Windows.zip`.
 2. Double-click **`start_windows.bat`** for the quick launch, or run `A_Forgotten_Lost_World.exe`.
 
 ### 🐧 Linux (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.6_Linux.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.7_Linux.zip`.
 2. Open a terminal in the extracted folder and launch:
    ```bash
    chmod +x start_linux.sh
@@ -55,6 +58,8 @@ The new transparent logo is embedded in the game and used as its icon. In fullsc
 - **Space** - Jump
 - **E** - Open or close inventory
 - **Left mouse button** - Attack
+- **Right mouse button** - Place a block near the player
+- **Q** - Mine a nearby block
 - Falling below the lower world boundary causes death.
 
 When health reaches zero or the character falls beyond the world boundary, the character plays a one-time death animation before the `YOU DIED` screen appears. The world can then be restarted or the main menu can be opened.
@@ -79,11 +84,12 @@ When health reaches zero or the character falls beyond the world boundary, the c
 
 For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
 
-### v0.6 Highlights
-- WASD and arrow-key movement with normalized diagonal motion.
-- Added player health, enemy damage, a death state, and a fullscreen death screen.
-- Added Restart and Main Menu actions after death.
-- Added enemy, item, armor, and world-generation features from the master branch.
+### v0.7 Highlights
+- Restored and enlarged the original full-screen ASCII death art.
+- Added a one-shot character death animation and falling-out-of-world detection.
+- Added forest/cave enemy variants, treasure chests, and underground landmarks.
+- Added block mining and placement controls.
+- Added English, Russian, and French interface selection.
 
 ---
 

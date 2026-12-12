@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly CURRENT_VERSION="v0.6"
+readonly CURRENT_VERSION="v0.7"
 readonly REPOSITORY="dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost-world-"
 readonly SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 readonly SCRIPT_PATH="$SCRIPT_DIR/$(basename -- "${BASH_SOURCE[0]}")"

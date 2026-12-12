@@ -94,6 +94,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	if Input.is_action_just_pressed("mine_block"):
+		_mine_nearby_tile()
+	if Input.is_action_just_pressed("place_block"):
+		_place_block_at_mouse()
+
 	if Input.is_action_just_pressed("attack") and can_attack:
 		can_attack = false
 		var closest_enemy: Enemy = null
@@ -107,6 +112,26 @@ func _physics_process(delta: float) -> void:
 		if closest_enemy:
 			closest_enemy.take_damage(damage_to_deal)
 		get_tree().create_timer(0.35).timeout.connect(func(): can_attack = true)
+
+func _mine_nearby_tile() -> void:
+	var map := get_tree().current_scene.find_child("TileMapLayer", true, false)
+	if not map is TileMapLayer:
+		return
+	var center: Vector2i = map.local_to_map(map.to_local(get_global_mouse_position()))
+	if global_position.distance_to(map.to_global(map.map_to_local(center))) > 128:
+		return
+	map.erase_cell(center)
+
+func _place_block_at_mouse() -> void:
+	var map := get_tree().current_scene.find_child("TileMapLayer", true, false)
+	if not map is TileMapLayer:
+		return
+	var center: Vector2i = map.local_to_map(map.to_local(get_global_mouse_position()))
+	var world_pos: Vector2 = map.to_global(map.map_to_local(center))
+	if global_position.distance_to(world_pos) > 128:
+		return
+	if map.get_cell_source_id(center) == -1:
+		map.set_cell(center, 0, Vector2i(1, 2))
 
 func take_damage(amount: int) -> void:
 	if is_dead or not can_take_damage:

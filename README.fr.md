@@ -1,0 +1,58 @@
+<div align="center">
+
+# 🌍 A Forgotten Lost World
+
+**Jeu sandbox 2D avec exploration, ressources, ennemis, équipement et survie.**
+
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇫🇷 Français](README.fr.md)
+
+</div>
+
+## À propos
+
+A Forgotten Lost World est un jeu sandbox 2D indépendant développé avec Godot Engine. Explorez des zones forestières et souterraines, récupérez des ressources, affrontez des ennemis, trouvez des coffres et construisez avec des blocs.
+
+## Fonctionnalités v0.7
+
+- Monde étendu avec zones forestières et cavernes.
+- Variantes d'ennemis, coffres et ressources souterraines.
+- Collecte, placement et retrait de blocs.
+- Arme, inventaire, objets et équipements existants.
+- Animations de course, saut et mort.
+- Mort lorsque la santé atteint zéro ou lors d'une chute hors du monde.
+- Écran plein écran avec art ASCII original, `YOU DIED`, Recommencer et Menu principal.
+- Interface disponible en anglais, russe et français.
+
+## Contrôles
+
+- A/D ou flèches gauche/droite : déplacement horizontal.
+- W/flèche haut : déplacement vers le haut ou saut.
+- S/flèche bas : descente rapide.
+- Espace : saut.
+- E : inventaire.
+- Clic gauche : attaque.
+- Clic droit : placement d'un bloc.
+- Q : retrait d'un bloc proche.
+
+## Téléchargement
+
+Téléchargez les archives depuis la page Releases GitHub :
+
+- Windows : `A_Forgotten_Lost_World_v0.7_Windows.zip`
+- Linux : `A_Forgotten_Lost_World_v0.7_Linux.zip`
+
+Chaque archive contient son lanceur, `start_windows.bat` ou `start_linux.sh`, ainsi que l'exécutable.
+
+## Lancement depuis les sources
+
+Godot Engine 4.7 ou compatible est requis :
+
+```bash
+godot --path .
+```
+
+Sous Linux, le script `./start_linux.sh` peut lancer une build ou le projet source.
+
+## Licence
+
+GNU GPL v3.0 — voir [`LICENSE`](LICENSE).

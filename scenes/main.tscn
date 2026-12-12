@@ -54,6 +54,36 @@ offset_right = 696.0
 offset_bottom = 355.0
 text = "Name"
 
+[node name="LanguageLabel" type="Label" parent="." unique_id=1927346187]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -235.0
+offset_top = -78.0
+offset_right = -75.0
+offset_bottom = -38.0
+text = "Language"
+
+[node name="Language" type="OptionButton" parent="." unique_id=1927346188]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -82.0
+offset_right = 145.0
+offset_bottom = -38.0
+item_count = 3
+popup/item_0/text = "English"
+popup/item_1/text = "Русский"
+popup/item_2/text = "Français"
+
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="item_selected" from="Language" to="." method="_on_language_item_selected"]
