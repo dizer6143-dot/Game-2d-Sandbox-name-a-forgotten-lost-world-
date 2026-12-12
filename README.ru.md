@@ -5,7 +5,7 @@
 
 **2D-песочница с исследованием мира, добычей ресурсов, врагами и экипировкой.**
 
-[🇬🇧 English](README.md) | [🇷🇺 Русская версия](README.ru.md) 
+[🇺🇸/🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | [🇷🇺 Русский язык](README.ru.md)
 
 </div>
 

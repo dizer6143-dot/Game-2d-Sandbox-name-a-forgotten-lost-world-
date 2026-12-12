@@ -5,7 +5,7 @@
 
 **A 2D survival sandbox game featuring exploration, resource gathering, mining, enemies, and equipment.**
 
-[🇷🇺 Русская версия](README.ru.md) | [🇬🇧 English](README.md)
+[🇺🇸/🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | [🇷🇺 Русский язык](README.ru.md)
 
 </div>
 

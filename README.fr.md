@@ -4,7 +4,7 @@
 
 **Jeu sandbox 2D avec exploration, ressources, ennemis, équipement et survie.**
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇫🇷 Français](README.fr.md)
+[🇺🇸/🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | [🇷🇺 Русский язык](README.ru.md)
 
 </div>
 
