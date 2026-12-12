@@ -3,7 +3,7 @@ extends CanvasLayer
 signal restart_requested
 signal main_menu_requested
 
-@onready var art: Label = $Center/Content/Panel/Art
+@onready var art: Label = $Center/Content/ArtHost/Panel/Art
 @onready var title: Label = $Center/Title
 @onready var restart_button: Button = $Center/Content/Buttons/Restart
 @onready var menu_button: Button = $Center/Content/Buttons/MainMenu
