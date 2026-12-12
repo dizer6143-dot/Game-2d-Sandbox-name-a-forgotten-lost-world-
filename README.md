@@ -85,6 +85,10 @@ When health reaches zero or the character falls beyond the world boundary, the c
 For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
 
 ### v0.7 Highlights
+- Restored the exact static world map, terrain, tile layout, surfaces and player start from v0.6.
+- Added forest/cave enemy variants, treasure chests and underground landmarks without replacing the v0.6 map.
+- Added localized first-launch tutorial with skip and repeat-tutorial controls.
+- Added 1920×1080 and 2560×1440 resolution choices, window modes and interface scaling.
 - Restored and enlarged the original full-screen ASCII death art.
 - Added a one-shot character death animation and falling-out-of-world detection.
 - Added forest/cave enemy variants, treasure chests, and underground landmarks.

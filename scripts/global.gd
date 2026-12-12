@@ -4,6 +4,11 @@ var player_name := "Player"
 var data := ConfigFile.new()
 var enemyDamageAmount: int = 4
 var language: String = "en"
+var tutorial_completed: bool = false
+var resolution_width: int = 1920
+var resolution_height: int = 1080
+var window_mode: int = 0
+var ui_scale: float = 1.0
 
 const TRANSLATIONS := {
 	"en": {
@@ -11,18 +16,27 @@ const TRANSLATIONS := {
 		"restart": "Restart", "main_menu": "Main Menu", "you_died": "YOU DIED",
 		"language": "Language", "inventory": "Inventory",
 		"settings": "Settings", "world": "World"
+		, "next": "Next", "skip": "Skip", "repeat_tutorial": "Repeat tutorial",
+		"apply": "Apply", "close": "Close", "resolution": "Resolution",
+		"window_mode": "Window mode", "ui_scale": "Interface scale"
 	},
 	"ru": {
 		"play": "Играть", "exit": "Выход", "name": "Имя",
 		"restart": "Перезапуск", "main_menu": "Главное меню", "you_died": "ВЫ ПОГИБЛИ",
 		"language": "Язык", "inventory": "Инвентарь",
 		"settings": "Настройки", "world": "Мир"
+		, "next": "Далее", "skip": "Пропустить", "repeat_tutorial": "Повторить обучение",
+		"apply": "Применить", "close": "Закрыть", "resolution": "Разрешение",
+		"window_mode": "Режим окна", "ui_scale": "Масштаб интерфейса"
 	},
 	"fr": {
 		"play": "Jouer", "exit": "Quitter", "name": "Nom",
 		"restart": "Recommencer", "main_menu": "Menu principal", "you_died": "VOUS ÊTES MORT",
 		"language": "Langue", "inventory": "Inventaire",
 		"settings": "Paramètres", "world": "Monde"
+		, "next": "Suivant", "skip": "Passer", "repeat_tutorial": "Revoir le tutoriel",
+		"apply": "Appliquer", "close": "Fermer", "resolution": "Résolution",
+		"window_mode": "Mode fenêtre", "ui_scale": "Échelle de l'interface"
 	}
 }
 
@@ -30,6 +44,8 @@ const TRANSLATIONS := {
 func _ready() -> void:
 	load_game()
 	load_language()
+	load_settings()
+	call_deferred("apply_graphics_settings")
 
 
 func save_game() -> void:
@@ -58,7 +74,71 @@ func set_language(code: String) -> void:
 	data.set_value("GAME", "language", language)
 	data.save("user://data.cfg")
 
+func load_settings() -> void:
+	var result := data.load("user://data.cfg")
+	if result == OK:
+		tutorial_completed = data.get_value("GAME", "tutorial_completed", false)
+		resolution_width = int(data.get_value("GAME", "resolution_width", 1920))
+		resolution_height = int(data.get_value("GAME", "resolution_height", 1080))
+		window_mode = int(data.get_value("GAME", "window_mode", 0))
+		ui_scale = float(data.get_value("GAME", "ui_scale", 1.0))
+	if resolution_width not in [1920, 2560]:
+		resolution_width = 1920
+	if resolution_height not in [1080, 1440]:
+		resolution_height = 1080
+	ui_scale = clampf(ui_scale, 0.75, 1.25)
+
+func save_settings() -> void:
+	data.set_value("GAME", "tutorial_completed", tutorial_completed)
+	data.set_value("GAME", "resolution_width", resolution_width)
+	data.set_value("GAME", "resolution_height", resolution_height)
+	data.set_value("GAME", "window_mode", window_mode)
+	data.set_value("GAME", "ui_scale", ui_scale)
+	data.save("user://data.cfg")
+
+func set_tutorial_completed(value: bool) -> void:
+	tutorial_completed = value
+	save_settings()
+
+func apply_graphics_settings() -> void:
+	get_viewport().content_scale_factor = ui_scale
+	if window_mode == 3:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif window_mode == 2:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_size(Vector2i(resolution_width, resolution_height))
+
 func tr_key(key: String) -> String:
 	var table: Dictionary = TRANSLATIONS.get(language, TRANSLATIONS["en"])
 	var result: Variant = table.get(key, key)
+	return str(result)
+
+func item_name(name: String) -> String:
+	var names: Dictionary = {
+		"en": {
+			"Copper": "Copper", "Copper helmet": "Copper helmet", "Copper chestplate": "Copper chestplate",
+			"Copper boots": "Copper boots", "Copper sword": "Copper sword",
+			"Iron": "Iron", "Iron helmet": "Iron helmet", "Iron chestplate": "Iron chestplate",
+			"Iron boots": "Iron boots", "Iron sword": "Iron sword",
+			"Gold": "Gold", "Gold sword": "Gold sword", "Wood": "Wood", "Wooden sword": "Wooden sword"
+		},
+		"ru": {
+			"Copper": "Медь", "Copper helmet": "Медный шлем", "Copper chestplate": "Медная кираса",
+			"Copper boots": "Медные ботинки", "Copper sword": "Медный меч",
+			"Iron": "Железо", "Iron helmet": "Железный шлем", "Iron chestplate": "Железная кираса",
+			"Iron boots": "Железные ботинки", "Iron sword": "Железный меч",
+			"Gold": "Золото", "Gold sword": "Золотой меч", "Wood": "Дерево", "Wooden sword": "Деревянный меч"
+		},
+		"fr": {
+			"Copper": "Cuivre", "Copper helmet": "Casque en cuivre", "Copper chestplate": "Plastron en cuivre",
+			"Copper boots": "Bottes en cuivre", "Copper sword": "Épée en cuivre",
+			"Iron": "Fer", "Iron helmet": "Casque en fer", "Iron chestplate": "Plastron en fer",
+			"Iron boots": "Bottes en fer", "Iron sword": "Épée en fer",
+			"Gold": "Or", "Gold sword": "Épée en or", "Wood": "Bois", "Wooden sword": "Épée en bois"
+		}
+	}
+	var table: Dictionary = names.get(language, names["en"])
+	var result: Variant = table.get(name, name)
 	return str(result)

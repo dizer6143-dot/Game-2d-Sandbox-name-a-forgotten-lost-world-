@@ -13,6 +13,8 @@ class_name Slot
 			$TextureRect.texture = value.texture
 		else:
 			$TextureRect.texture = null
+		if value != null:
+			tooltip_text = G.item_name(value.ItemName)
 
 func get_preview():
 	var preview_texture = TextureRect.new()
