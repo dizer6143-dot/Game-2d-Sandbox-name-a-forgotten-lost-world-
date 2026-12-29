@@ -67,6 +67,13 @@ godot --path .
 
 Sous Linux, le script `./start_linux.sh` peut lancer une build ou le projet source.
 
+Pour stocker localement les visuels de l'écran d'accueil, créez le dossier `splash_screen/` à la racine du projet. Git ignore ce dossier et son contenu n'est pas inclus dans les versions publiées.
+
+## Fonctionnalités v0.8.1
+
+- Confirmation avant la suppression d'un monde sauvegardé.
+- Versions Linux et Windows mises à jour.
+
 ## Licence
 
 GNU GPL v3.0 — voir [`LICENSE`](LICENSE).

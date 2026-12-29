@@ -84,6 +84,12 @@ When health reaches zero or the character falls beyond the world boundary, the c
 
 For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
 
+For local splash-screen artwork, create a `splash_screen/` folder in the project root. Git ignores this folder, and its contents are not included in release builds.
+
+### v0.8.1 Highlights
+- Added confirmation before deleting a saved world.
+- Updated Linux and Windows release builds.
+
 ### v0.8 Highlights
 - Added seeded procedural terrain generation with generated plants and trees.
 - Positioned the player, enemies, and treasure chests above the generated surface.
