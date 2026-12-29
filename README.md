@@ -88,6 +88,7 @@ For a quick source-project launch, use `start_windows.bat` on Windows or `./star
 - Added seeded procedural terrain generation with generated plants and trees.
 - Positioned the player, enemies, and treasure chests above the generated surface.
 - Added a saved-world browser and a form to create worlds with optional seeds.
+- Added confirmed world deletion from the saved-world list.
 - Added autosaving and an Escape pause menu with save-and-return-to-menu.
 
 ### v0.7 Highlights

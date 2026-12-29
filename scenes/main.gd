@@ -1,6 +1,7 @@
 extends Control
 
 var tutorial_step := 0
+var pending_world_deletion := ""
 
 
 func _ready() -> void:
@@ -26,6 +27,12 @@ func apply_language() -> void:
 	$WorldCreator/Content/Actions/Create.text = G.tr_key("create")
 	$WorldCreator/Content/Actions/Back.text = G.tr_key("back")
 	$WorldBrowser/Content/Empty.text = G.tr_key("no_worlds")
+	$WorldBrowser/Content/DeleteStatus.text = ""
+	$DeleteWorldDialog.title = G.tr_key("delete_world_title")
+	$DeleteWorldDialog.get_ok_button().text = G.tr_key("delete")
+	$DeleteWorldDialog.get_cancel_button().text = G.tr_key("cancel")
+	if $WorldBrowser.visible:
+		_refresh_world_list()
 	if has_node("BottomPanel/Bottom/LanguageLabel"):
 		$"BottomPanel/Bottom/LanguageLabel".text = G.tr_key("language")
 	if has_node("BottomPanel/Bottom/Language"):
@@ -181,12 +188,81 @@ func _refresh_world_list() -> void:
 		var world_path := "%s/%s/worldd.tscn" % [worlds_directory, world_name]
 		if not FileAccess.file_exists(world_path):
 			continue
+
+		var world_row := HBoxContainer.new()
+		world_row.add_theme_constant_override("separation", 8)
+		world_list.add_child(world_row)
+
 		var world_button: Button = preload("res://scenes/world_display.tscn").instantiate()
 		world_button.world_path = world_path
 		world_button.world_name = world_name
-		world_list.add_child(world_button)
+		world_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		world_row.add_child(world_button)
+
+		var delete_button := Button.new()
+		delete_button.text = G.tr_key("delete")
+		delete_button.custom_minimum_size = Vector2(150, 56)
+		delete_button.pressed.connect(_on_delete_world_pressed.bind(world_name))
+		world_row.add_child(delete_button)
+
 		found_world = true
 	$WorldBrowser/Content/Empty.visible = not found_world
+	$WorldBrowser/Content/DeleteStatus.text = ""
+	$WorldBrowser/Content/DeleteStatus.visible = false
+
+func _on_delete_world_pressed(world_name: String) -> void:
+	pending_world_deletion = world_name
+	$DeleteWorldDialog.dialog_text = G.tr_key("delete_world_confirmation") % world_name
+	$DeleteWorldDialog.popup_centered()
+
+func _on_delete_world_confirmed() -> void:
+	if pending_world_deletion.is_empty():
+		return
+
+	var world_directory := "user://worlds/%s" % pending_world_deletion
+	var directory := DirAccess.open(world_directory)
+	if directory == null:
+		_show_world_delete_error()
+		return
+
+	directory.include_hidden = true
+	directory.list_dir_begin()
+	var entry := directory.get_next()
+	var contains_only_world_file := true
+	var found_world_file := false
+	while not entry.is_empty():
+		if entry != "." and entry != "..":
+			if entry != "worldd.tscn" or directory.current_is_dir():
+				contains_only_world_file = false
+				break
+			found_world_file = true
+		entry = directory.get_next()
+	directory.list_dir_end()
+	if not contains_only_world_file or not found_world_file:
+		_show_world_delete_error()
+		return
+
+	var file_path := "%s/worldd.tscn" % world_directory
+	var remove_file_error := DirAccess.remove_absolute(ProjectSettings.globalize_path(file_path))
+	if remove_file_error != OK:
+		push_error("Could not remove saved world file '%s': %s" % [file_path, error_string(remove_file_error)])
+		_show_world_delete_error()
+		return
+
+	var remove_directory_error := DirAccess.remove_absolute(
+		ProjectSettings.globalize_path(world_directory)
+	)
+	if remove_directory_error != OK:
+		push_error("Could not remove world directory '%s': %s" % [world_directory, error_string(remove_directory_error)])
+		_show_world_delete_error()
+		return
+
+	pending_world_deletion = ""
+	_refresh_world_list()
+
+func _show_world_delete_error() -> void:
+	$WorldBrowser/Content/DeleteStatus.text = G.tr_key("world_delete_error")
+	$WorldBrowser/Content/DeleteStatus.visible = true
 
 func _on_new_world_pressed() -> void:
 	$WorldBrowser.visible = false
