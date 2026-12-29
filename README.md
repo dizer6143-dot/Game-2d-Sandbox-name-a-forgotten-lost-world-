@@ -37,11 +37,11 @@
 You don't need to install the game engine to play! Standalone builds for **Windows** and **Linux** are available on the [**Releases**](https://github.com/dizer6143-dot/Game-2d-Sandbox-name-a-forgotten-lost-world-/releases) page.
 
 ### 🪟 Windows (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.7_Windows.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.8_Windows.zip`.
 2. Double-click **`start_windows.bat`** for the quick launch, or run `A_Forgotten_Lost_World.exe`.
 
 ### 🐧 Linux (x64)
-1. Download and extract `A_Forgotten_Lost_World_v0.7_Linux.zip`.
+1. Download and extract `A_Forgotten_Lost_World_v0.8_Linux.zip`.
 2. Open a terminal in the extracted folder and launch:
    ```bash
    chmod +x start_linux.sh
@@ -83,6 +83,10 @@ When health reaches zero or the character falls beyond the world boundary, the c
    ```
 
 For a quick source-project launch, use `start_windows.bat` on Windows or `./start_linux.sh` on Linux. If no exported game is present, the launchers use Godot 4 from your `PATH`. The Linux launcher can offer to install missing graphics/audio runtime libraries using apt, pacman, dnf, or zypper. This Godot project has no Python or pip dependencies.
+
+### v0.8 Highlights
+- Added seeded procedural terrain generation with generated plants and trees.
+- Positioned the player, enemies, and treasure chests above the generated surface.
 
 ### v0.7 Highlights
 - Restored the exact static world map, terrain, tile layout, surfaces and player start from v0.6.

@@ -12,6 +12,11 @@
 
 A Forgotten Lost World est un jeu sandbox 2D indépendant développé avec Godot Engine. Explorez des zones forestières et souterraines, récupérez des ressources, affrontez des ennemis, trouvez des coffres et construisez avec des blocs.
 
+## Fonctionnalités v0.8
+
+- Génération procédurale du terrain avec des plantes et des arbres.
+- Le personnage, les ennemis et les coffres apparaissent au-dessus de la surface générée.
+
 ## Fonctionnalités v0.7
 
 - Monde étendu avec zones forestières et cavernes.
@@ -44,8 +49,8 @@ A Forgotten Lost World est un jeu sandbox 2D indépendant développé avec Godot
 
 Téléchargez les archives depuis la page Releases GitHub :
 
-- Windows : `A_Forgotten_Lost_World_v0.7_Windows.zip`
-- Linux : `A_Forgotten_Lost_World_v0.7_Linux.zip`
+- Windows : `A_Forgotten_Lost_World_v0.8_Windows.zip`
+- Linux : `A_Forgotten_Lost_World_v0.8_Linux.zip`
 
 Chaque archive contient son lanceur, `start_windows.bat` ou `start_linux.sh`, ainsi que l'exécutable.
 
