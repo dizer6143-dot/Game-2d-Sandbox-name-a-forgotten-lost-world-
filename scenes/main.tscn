@@ -313,6 +313,122 @@ text = "Skip"
 layout_mode = 2
 text = "Next"
 
+[node name="WorldBrowser" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -300.0
+offset_right = 330.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Content" type="VBoxContainer" parent="WorldBrowser"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="WorldBrowser/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Worlds"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="WorldBrowser/Content"]
+custom_minimum_size = Vector2(580, 340)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WorldList" type="VBoxContainer" parent="WorldBrowser/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Empty" type="Label" parent="WorldBrowser/Content"]
+layout_mode = 2
+text = "No saved worlds yet."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="WorldBrowser/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="NewWorld" type="Button" parent="WorldBrowser/Content/Actions"]
+custom_minimum_size = Vector2(230, 56)
+layout_mode = 2
+text = "New world"
+
+[node name="Back" type="Button" parent="WorldBrowser/Content/Actions"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "Back"
+
+[node name="WorldCreator" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -245.0
+offset_right = 300.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Content" type="VBoxContainer" parent="WorldCreator"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="WorldCreator/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "New world"
+horizontal_alignment = 1
+
+[node name="WorldName" type="LineEdit" parent="WorldCreator/Content"]
+custom_minimum_size = Vector2(520, 56)
+layout_mode = 2
+placeholder_text = "World name"
+max_length = 32
+
+[node name="Seed" type="LineEdit" parent="WorldCreator/Content"]
+custom_minimum_size = Vector2(520, 56)
+layout_mode = 2
+placeholder_text = "Seed (optional)"
+max_length = 12
+virtual_keyboard_type = 2
+
+[node name="Status" type="Label" parent="WorldCreator/Content"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="WorldCreator/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Create" type="Button" parent="WorldCreator/Content/Actions"]
+custom_minimum_size = Vector2(230, 56)
+layout_mode = 2
+text = "Create"
+
+[node name="Back" type="Button" parent="WorldCreator/Content/Actions"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "Back"
+
 [connection signal="pressed" from="Center/Menu/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Center/Menu/Exit" to="." method="_on_exit_pressed"]
 [connection signal="text_changed" from="Center/Menu/LineEdit" to="." method="_on_line_edit_text_changed"]
@@ -326,3 +442,7 @@ text = "Next"
 [connection signal="pressed" from="Settings/VBox/Close" to="." method="_on_settings_close_pressed"]
 [connection signal="pressed" from="Tutorial/Panel/Buttons/Skip" to="." method="_on_tutorial_skip_pressed"]
 [connection signal="pressed" from="Tutorial/Panel/Buttons/Next" to="." method="_on_tutorial_next_pressed"]
+[connection signal="pressed" from="WorldBrowser/Content/Actions/NewWorld" to="." method="_on_new_world_pressed"]
+[connection signal="pressed" from="WorldBrowser/Content/Actions/Back" to="." method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="WorldCreator/Content/Actions/Create" to="." method="_on_create_world_pressed"]
+[connection signal="pressed" from="WorldCreator/Content/Actions/Back" to="." method="_on_back_to_worlds_pressed"]

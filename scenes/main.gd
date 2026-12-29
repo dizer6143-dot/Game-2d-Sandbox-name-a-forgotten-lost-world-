@@ -17,6 +17,15 @@ func apply_language() -> void:
 	$Center/Menu/Play.text = G.tr_key("play")
 	$Center/Menu/Exit.text = G.tr_key("exit")
 	$Center/Menu/LineEdit.placeholder_text = G.tr_key("name")
+	$WorldBrowser/Content/Title.text = G.tr_key("worlds")
+	$WorldBrowser/Content/Actions/NewWorld.text = G.tr_key("new_world")
+	$WorldBrowser/Content/Actions/Back.text = G.tr_key("back")
+	$WorldCreator/Content/Title.text = G.tr_key("new_world")
+	$WorldCreator/Content/WorldName.placeholder_text = G.tr_key("world_name")
+	$WorldCreator/Content/Seed.placeholder_text = G.tr_key("world_seed")
+	$WorldCreator/Content/Actions/Create.text = G.tr_key("create")
+	$WorldCreator/Content/Actions/Back.text = G.tr_key("back")
+	$WorldBrowser/Content/Empty.text = G.tr_key("no_worlds")
 	if has_node("BottomPanel/Bottom/LanguageLabel"):
 		$"BottomPanel/Bottom/LanguageLabel".text = G.tr_key("language")
 	if has_node("BottomPanel/Bottom/Language"):
@@ -145,7 +154,97 @@ func _on_play_pressed() -> void:
 		G.player_name = "Player"
 		$Center/Menu/LineEdit.text = G.player_name
 	G.save_game()
-	get_tree().change_scene_to_file("res://worldd.tscn")
+	$Center.visible = false
+	$BottomPanel.visible = false
+	$WorldBrowser.visible = true
+	_refresh_world_list()
+
+func _refresh_world_list() -> void:
+	var world_list: VBoxContainer = $WorldBrowser/Content/Scroll/WorldList
+	for child in world_list.get_children():
+		child.queue_free()
+
+	var worlds_directory := "user://worlds"
+	var directory_error := DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(worlds_directory)
+	)
+	if directory_error != OK and directory_error != ERR_ALREADY_EXISTS:
+		push_error("Could not create worlds directory: %s" % error_string(directory_error))
+		$WorldBrowser/Content/Empty.text = G.tr_key("world_load_error")
+		$WorldBrowser/Content/Empty.visible = true
+		return
+
+	var world_names := DirAccess.get_directories_at(worlds_directory)
+	world_names.sort()
+	var found_world := false
+	for world_name in world_names:
+		var world_path := "%s/%s/worldd.tscn" % [worlds_directory, world_name]
+		if not FileAccess.file_exists(world_path):
+			continue
+		var world_button: Button = preload("res://scenes/world_display.tscn").instantiate()
+		world_button.world_path = world_path
+		world_button.world_name = world_name
+		world_list.add_child(world_button)
+		found_world = true
+	$WorldBrowser/Content/Empty.visible = not found_world
+
+func _on_new_world_pressed() -> void:
+	$WorldBrowser.visible = false
+	$WorldCreator.visible = true
+	$WorldCreator/Content/Status.text = ""
+	$WorldCreator/Content/WorldName.grab_focus()
+
+func _on_back_to_menu_pressed() -> void:
+	$WorldBrowser.visible = false
+	$WorldCreator.visible = false
+	$Center.visible = true
+	$BottomPanel.visible = true
+
+func _on_back_to_worlds_pressed() -> void:
+	$WorldCreator.visible = false
+	$WorldBrowser.visible = true
+
+func _on_create_world_pressed() -> void:
+	var world_name: String = $WorldCreator/Content/WorldName.text.strip_edges()
+	var status: Label = $WorldCreator/Content/Status
+	if world_name.is_empty():
+		status.text = G.tr_key("world_name_required")
+		return
+
+	var name_validator := RegEx.new()
+	name_validator.compile("^[\\p{L}\\p{N} _-]{1,32}$")
+	if name_validator.search(world_name) == null:
+		status.text = G.tr_key("invalid_world_name")
+		return
+
+	var world_directory := "user://worlds/%s" % world_name
+	if FileAccess.file_exists("%s/worldd.tscn" % world_directory):
+		status.text = G.tr_key("world_exists")
+		return
+
+	var seed_text: String = $WorldCreator/Content/Seed.text.strip_edges()
+	if not seed_text.is_empty() and not seed_text.is_valid_int():
+		status.text = G.tr_key("invalid_seed")
+		return
+
+	var world: Node = preload("res://worldd.tscn").instantiate()
+	world.set("WorldName", world_name)
+	world.set("seed", int(seed_text) if not seed_text.is_empty() else 0)
+	world.set("new_game", true)
+	var packed_world := PackedScene.new()
+	var pack_error := packed_world.pack(world)
+	if pack_error != OK:
+		push_error("Could not prepare new world '%s': %s" % [world_name, error_string(pack_error)])
+		status.text = G.tr_key("world_save_error")
+		return
+
+	$WorldCreator/Content/WorldName.clear()
+	$WorldCreator/Content/Seed.clear()
+	status.text = ""
+	var change_error := get_tree().change_scene_to_packed(packed_world)
+	if change_error != OK:
+		push_error("Could not start new world '%s': %s" % [world_name, error_string(change_error)])
+		status.text = G.tr_key("world_load_error")
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()

@@ -3,9 +3,11 @@ extends Node2D
 @export var NoiseTexture: NoiseTexture2D
 @export var new_game := false
 @export var seed: int = 0
+@export var WorldName := ""
 
 var noise: Noise
 @onready var TerrainLayer: TileMapLayer = $terrain
+var autosave_timer: Timer
 
 
 func _ready() -> void:
@@ -18,6 +20,18 @@ func _ready() -> void:
 	if new_game:
 		generate_world()
 		_position_world_objects()
+		seed = noise.seed
+		new_game = false
+		call_deferred("save_world")
+
+	var pause_menu := preload("res://scenes/pause_menu.tscn").instantiate()
+	add_child(pause_menu)
+
+	autosave_timer = Timer.new()
+	autosave_timer.wait_time = 30.0
+	autosave_timer.timeout.connect(_on_autosave_timeout)
+	add_child(autosave_timer)
+	autosave_timer.start()
 
 
 func generate_world() -> void:
@@ -61,3 +75,33 @@ func _position_above_surface(node: Node2D, clearance: float) -> void:
 
 	var surface_center := TerrainLayer.to_global(TerrainLayer.map_to_local(Vector2i(cell_x, surface_y)))
 	node.global_position.y = surface_center.y - tile_size.y * 0.5 - clearance
+
+
+func save_world() -> Error:
+	if WorldName.is_empty():
+		push_error("Cannot save world: its name is empty.")
+		return ERR_INVALID_PARAMETER
+
+	var world_directory := "user://worlds/%s" % WorldName
+	var directory_error := DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(world_directory)
+	)
+	if directory_error != OK and directory_error != ERR_ALREADY_EXISTS:
+		push_error("Could not create world directory '%s': %s" % [world_directory, error_string(directory_error)])
+		return directory_error
+
+	var packed_scene := PackedScene.new()
+	var pack_error := packed_scene.pack(self)
+	if pack_error != OK:
+		push_error("Could not pack world '%s': %s" % [WorldName, error_string(pack_error)])
+		return pack_error
+
+	var save_path := "%s/worldd.tscn" % world_directory
+	var save_error := ResourceSaver.save(packed_scene, save_path)
+	if save_error != OK:
+		push_error("Could not save world '%s': %s" % [WorldName, error_string(save_error)])
+	return save_error
+
+
+func _on_autosave_timeout() -> void:
+	save_world()
